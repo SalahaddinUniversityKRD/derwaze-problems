@@ -35,7 +35,7 @@
     .bg-layer {
       position: fixed;
       inset: -20px;
-      background: url('٢٠٢٤١١١٠_١٥١٩٢٢.jpg') center center / cover no-repeat;
+      background: url('bg.jpg') center center / cover no-repeat;
       filter: blur(8px) brightness(0.45) contrast(1.08);
       z-index: -2;
       transform: scale(1.04);
@@ -349,3 +349,258 @@
       border-radius: 50px;
       background: rgba(36, 161, 222, 0.18);
       border: 1px solid rgba(36, 161, 222, 0.45);
+      color: #7dd3fc;
+      text-decoration: none;
+      font-size: 0.92rem;
+      direction: ltr;
+      transition: all 0.25s ease;
+    }
+
+    .tg-link:hover {
+      background: rgba(36, 161, 222, 0.32);
+      color: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(36, 161, 222, 0.25);
+    }
+
+    .tg-link svg {
+      width: 17px;
+      height: 17px;
+      fill: currentColor;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-layer"></div>
+  <div class="bg-overlay"></div>
+
+  <div class="glass-card">
+    <div class="header">
+      <div class="logo-wrap">
+        <img src="salahaddin.logo.png" alt="لۆگۆی زانکۆی سەڵاحەدین">
+      </div>
+      <div class="uni-title">زانکۆی سەڵاحەدین - کۆلێژی پەروەردە</div>
+      <h1 class="form-title">تۆماری ئێواران</h1>
+      <p class="form-desc">
+        تایبەت بە قوتابیانی دەوامی ئێواران، بۆ ئەو قوتابیانەی کە ناتوانن داخلی سیستەمی دەروازە بن و خۆیان تۆمار نەکردووە بۆ تاقیکردنەوەکان.
+      </p>
+    </div>
+
+    <form id="darwazaForm" novalidate>
+      <!-- ١. ناوی سیانی -->
+      <div class="form-group">
+        <label for="fullName">ناوی سیانی</label>
+        <input type="text" id="fullName" class="input-box" placeholder="نموونە: محمد سەرکەوت حسین" autocomplete="off" required />
+        <div id="nameHint" class="live-hint">تەنها پیتی کوردی و عەرەبی ڕێگەپێدراوە (بەبێ ژمارە و هێما)</div>
+      </div>
+
+      <!-- ٢. بەش -->
+      <div class="form-group">
+        <label>بەش</label>
+        <div class="custom-select" data-name="department">
+          <div class="select-trigger">
+            <span class="selected-text">بەشەکەت هەڵبژێرە...</span>
+            <svg class="arrow-icon" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </div>
+          <div class="select-options">
+            <div class="option-item" data-value="بەشی زمانی ئینگلیزی">بەشی زمانی ئینگلیزی</div>
+            <div class="option-item" data-value="بەشی زمانی عەرەبی">بەشی زمانی عەرەبی</div>
+            <div class="option-item" data-value="بەشی زمانی کوردی">بەشی زمانی کوردی</div>
+            <div class="option-item" data-value="بەشی پەروەردەی تایبەت">بەشی پەروەردەی تایبەت</div>
+          </div>
+          <input type="hidden" id="department" required />
+        </div>
+      </div>
+
+      <!-- ٣. قۆناغ -->
+      <div class="form-group">
+        <label>قۆناغ</label>
+        <div class="custom-select" data-name="stage">
+          <div class="select-trigger">
+            <span class="selected-text">قۆناغەکەت هەڵبژێرە...</span>
+            <svg class="arrow-icon" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </div>
+          <div class="select-options">
+            <div class="option-item" data-value="قۆناغی یەکەم">قۆناغی یەکەم</div>
+            <div class="option-item" data-value="قۆناغی دووەم">قۆناغی دووەم</div>
+            <div class="option-item" data-value="قۆناغی سێیەم">قۆناغی سێیەم</div>
+            <div class="option-item" data-value="قۆناغی چوارەم">قۆناغی چوارەم</div>
+          </div>
+          <input type="hidden" id="stage" required />
+        </div>
+      </div>
+
+      <!-- ٤. کۆدی ناسنامەی قوتابی -->
+      <div class="form-group">
+        <label for="studentCode">کۆدی ناسنامەی قوتابی</label>
+        <input type="text" id="studentCode" class="input-box" dir="ltr" style="text-align: right;" placeholder="نموونە: EDU2026145" autocomplete="off" required />
+        <div id="codeHint" class="live-hint">تەنها پیت و ژمارەی ئینگلیزی ڕێگەپێدراوە (بەبێ بۆشایی و هێما)</div>
+      </div>
+
+      <!-- ٥. تێبینی -->
+      <div class="form-group">
+        <label>تێبینی</label>
+        <div class="custom-select" data-name="note">
+          <div class="select-trigger">
+            <span class="selected-text">هۆکار یان تێبینی هەڵبژێرە...</span>
+            <svg class="arrow-icon" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </div>
+          <div class="select-options">
+            <div class="option-item" data-value="کرێی خوێندنم نەداوە.">کرێی خوێندنم نەداوە.</div>
+            <div class="option-item" data-value="هەردوو قیستم داوە، بەڵام قوفلە سیستەم.">هەردوو قیستم داوە، بەڵام قوفلە سیستەم.</div>
+          </div>
+          <input type="hidden" id="note" required />
+        </div>
+      </div>
+
+      <button type="submit" id="submitBtn" class="submit-btn">تۆمارکردنی زانیارییەکان</button>
+      <div id="statusMsg" class="status-msg"></div>
+
+      <div class="support-footer">
+        <div>هەر کێشە و ئاستەنگییەک هەبوو لە فۆڕمەکە پەیوەندی بەم تێلیگرامەوە بکە:</div>
+        <a href="https://t.me/m_gardi0?text=%D8%B3%DA%B5%D8%A7%D9%88%D8%8C%20%DA%A9%DB%8E%D8%B4%DB%95%D9%85%20%D9%87%DB%95%DB%8C%DB%95%20%D9%84%DB%95%20%D9%81%DB%86%DA%95%D9%85%DB%8C%20%D8%AF%DB%95%D8%B1%D9%88%D8%A7%D8%B2%DB%95" target="_blank" rel="noopener noreferrer" class="tg-link">
+          <svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+          <span>@m_gardi0</span>
+        </a>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    // بەستەری Web App ی Google Apps Script
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxo_an_6-VF_TUvXlCgkCPWsO8Vfq6c3wEdKlyvcqQ1X1rMLSdL5tfZ_H9qy-C43zFzFg/exec";
+
+    // Live Prevention بۆ ناوی سیانی (تەنها پیتی کوردی و عەرەبی و بۆشایی)
+    const fullNameInput = document.getElementById("fullName");
+    const nameHint = document.getElementById("nameHint");
+    let nameHintTimer;
+
+    fullNameInput.addEventListener("input", function () {
+      const cleaned = this.value.replace(/[^\u0621-\u064A\u0671-\u06D3\u06D5\u064B-\u065F\u200C\s]/g, "");
+      if (this.value !== cleaned) {
+        this.value = cleaned;
+        nameHint.classList.add("show");
+        clearTimeout(nameHintTimer);
+        nameHintTimer = setTimeout(() => nameHint.classList.remove("show"), 2200);
+      }
+    });
+
+    // Live Prevention بۆ کۆدی ناسنامەی قوتابی (تەنها پیت و ژمارەی ئینگلیزی A-Z, 0-9)
+    const studentCodeInput = document.getElementById("studentCode");
+    const codeHint = document.getElementById("codeHint");
+    let codeHintTimer;
+
+    studentCodeInput.addEventListener("input", function () {
+      const cleaned = this.value.replace(/[^a-zA-Z0-9]/g, "");
+      if (this.value !== cleaned) {
+        this.value = cleaned;
+        codeHint.classList.add("show");
+        clearTimeout(codeHintTimer);
+        codeHintTimer = setTimeout(() => codeHint.classList.remove("show"), 2200);
+      }
+    });
+
+    // کۆنترۆڵکردنی لیستە هەڵبژاردنە تایبەتەکان (Custom Glass Dropdowns)
+    const customSelects = document.querySelectorAll(".custom-select");
+
+    customSelects.forEach(select => {
+      const trigger = select.querySelector(".select-trigger");
+      const textSpan = select.querySelector(".selected-text");
+      const options = select.querySelectorAll(".option-item");
+      const hiddenInput = select.querySelector("input[type='hidden']");
+
+      trigger.addEventListener("click", (e) => {
+        e.stopPropagation();
+        customSelects.forEach(s => { if (s !== select) s.classList.remove("open"); });
+        select.classList.toggle("open");
+      });
+
+      options.forEach(opt => {
+        opt.addEventListener("click", () => {
+          options.forEach(o => o.classList.remove("selected"));
+          opt.classList.add("selected");
+          const val = opt.getAttribute("data-value");
+          textSpan.textContent = val;
+          trigger.classList.add("has-value");
+          hiddenInput.value = val;
+          select.classList.remove("open");
+        });
+      });
+    });
+
+    document.addEventListener("click", () => {
+      customSelects.forEach(s => s.classList.remove("open"));
+    });
+
+    // ناردنی داتاکان بۆ گۆگڵ شیت
+    const form = document.getElementById("darwazaForm");
+    const submitBtn = document.getElementById("submitBtn");
+    const statusMsg = document.getElementById("statusMsg");
+
+    form.addEventListener("submit", async function (e) {
+      e.preventDefault();
+      statusMsg.className = "status-msg";
+      statusMsg.textContent = "";
+
+      const fullName = fullNameInput.value.trim();
+      const department = document.getElementById("department").value.trim();
+      const stage = document.getElementById("stage").value.trim();
+      const studentCode = studentCodeInput.value.trim();
+      const note = document.getElementById("note").value.trim();
+
+      if (!fullName || !department || !stage || !studentCode || !note) {
+        statusMsg.className = "status-msg error";
+        statusMsg.textContent = "تکایە هەموو خانەکان بە تەواوی پڕبکەرەوە و هەڵبژێرە.";
+        return;
+      }
+
+      if (fullName.split(/\s+/).length < 3) {
+        statusMsg.className = "status-msg error";
+        statusMsg.textContent = "تکایە ناوی سیانی بە تەواوی بنووسە.";
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "چاوەڕوان بە، خەریکی تۆمارکردنە...";
+
+      const payload = {
+        fullName: fullName,
+        department: department,
+        stage: stage,
+        studentCode: studentCode,
+        note: note
+      };
+
+      try {
+        await fetch(SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+
+        statusMsg.className = "status-msg success";
+        statusMsg.textContent = "زانیارییەکانت بە سەرکەوتوویی تۆمارکران!";
+        form.reset();
+        customSelects.forEach(s => {
+          const trig = s.querySelector(".select-trigger");
+          trig.classList.remove("has-value");
+          const name = s.getAttribute("data-name");
+          s.querySelector(".selected-text").textContent =
+            name === "department" ? "بەشەکەت هەڵبژێرە..." :
+            name === "stage" ? "قۆناغەکەت هەڵبژێرە..." : "هۆکار یان تێبینی هەڵبژێرە...";
+          s.querySelectorAll(".option-item").forEach(o => o.classList.remove("selected"));
+          s.querySelector("input[type='hidden']").value = "";
+        });
+      } catch (err) {
+        statusMsg.className = "status-msg error";
+        statusMsg.textContent = "کێشەیەک ڕوویدا لە کاتی ناردندا، تکایە دووبارە هەوڵبدەرەوە.";
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "تۆمارکردنی زانیارییەکان";
+      }
+    });
+  </script>
+</body>
+</html>
