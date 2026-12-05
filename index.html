@@ -181,9 +181,31 @@
       min-height: 18px;
       opacity: 0;
       transition: opacity 0.2s ease;
+      line-height: 1.5;
     }
     .live-hint.show {
       opacity: 1;
+    }
+
+    /* ڕێنمایی تایبەتی کۆدی ناسنامە لە کاتی تایپکردن */
+    .info-hint {
+      font-size: 0.82rem;
+      color: #fde68a;
+      background: rgba(255, 217, 102, 0.12);
+      border: 1px solid rgba(255, 217, 102, 0.28);
+      border-radius: 11px;
+      padding: 8px 12px;
+      margin-top: 7px;
+      line-height: 1.65;
+      display: none;
+    }
+    .info-hint.show {
+      display: block;
+      animation: fadeInHint 0.25s ease-out;
+    }
+    @keyframes fadeInHint {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     /* لیستی هەڵبژاردنی تایبەت (Custom Glass Dropdown) */
@@ -391,7 +413,7 @@
       <!-- ١. ناوی سیانی -->
       <div class="form-group">
         <label for="fullName">ناوی سیانی</label>
-        <input type="text" id="fullName" class="input-box" placeholder="نموونە: محمد سەرکەوت حسین" autocomplete="off" required />
+        <input type="text" id="fullName" class="input-box" placeholder="وەکو کارتی نیشتیمانی" autocomplete="off" required />
         <div id="nameHint" class="live-hint">تەنها پیتی کوردی و عەرەبی ڕێگەپێدراوە (بەبێ ژمارە و هێما)</div>
       </div>
 
@@ -434,7 +456,8 @@
       <!-- ٤. کۆدی ناسنامەی قوتابی -->
       <div class="form-group">
         <label for="studentCode">کۆدی ناسنامەی قوتابی</label>
-        <input type="text" id="studentCode" class="input-box" dir="ltr" style="text-align: right;" placeholder="نموونە: EDU2026145" autocomplete="off" required />
+        <input type="text" id="studentCode" class="input-box" dir="ltr" style="text-align: right;" placeholder="کۆدی ناسنامەی قوتابی بنووسە..." autocomplete="off" required />
+        <div id="codeInfoHint" class="info-hint">کۆدی سەر ناسنامەی قوتابیت، ئەگەر ناسنامەت نەبوو، کۆدی سەرەتای ئیمێڵی زانکۆییت نموونە EDKU2389.</div>
         <div id="codeHint" class="live-hint">تەنها پیت و ژمارەی ئینگلیزی ڕێگەپێدراوە (بەبێ بۆشایی و هێما)</div>
       </div>
 
@@ -486,12 +509,18 @@
       }
     });
 
-    // Live Prevention بۆ کۆدی ناسنامەی قوتابی (تەنها پیت و ژمارەی ئینگلیزی A-Z, 0-9)
+    // Live Prevention و نیشاندانی ڕێنمایی لە کاتی تایپکردن بۆ کۆدی ناسنامەی قوتابی
     const studentCodeInput = document.getElementById("studentCode");
+    const codeInfoHint = document.getElementById("codeInfoHint");
     const codeHint = document.getElementById("codeHint");
     let codeHintTimer;
 
+    studentCodeInput.addEventListener("focus", function () {
+      codeInfoHint.classList.add("show");
+    });
+
     studentCodeInput.addEventListener("input", function () {
+      codeInfoHint.classList.add("show");
       const cleaned = this.value.replace(/[^a-zA-Z0-9]/g, "");
       if (this.value !== cleaned) {
         this.value = cleaned;
@@ -583,6 +612,7 @@
         statusMsg.className = "status-msg success";
         statusMsg.textContent = "زانیارییەکانت بە سەرکەوتوویی تۆمارکران!";
         form.reset();
+        codeInfoHint.classList.remove("show");
         customSelects.forEach(s => {
           const trig = s.querySelector(".select-trigger");
           trig.classList.remove("has-value");
