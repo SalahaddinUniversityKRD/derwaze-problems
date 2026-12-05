@@ -492,7 +492,7 @@
 
   <script>
     // بەستەری Web App ی Google Apps Script
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxo_an_6-VF_TUvXlCgkCPWsO8Vfq6c3wEdKlyvcqQ1X1rMLSdL5tfZ_H9qy-C43zFzFg/exec";
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzskBKyxIMRmmN3HgGcTauWJFq8Gpe0WD3doNHzDVtm1KEAQVTN1poY5cVlXCFEJ2L12w/exec";
 
     // Live Prevention بۆ ناوی سیانی (تەنها پیتی کوردی و عەرەبی و بۆشایی)
     const fullNameInput = document.getElementById("fullName");
@@ -562,7 +562,7 @@
       customSelects.forEach(s => s.classList.remove("open"));
     });
 
-    // ناردنی داتاکان بۆ گۆگڵ شیت
+    // ناردنی داتاکان بۆ گۆگڵ شیت بە شێوازی URLSearchParams
     const form = document.getElementById("darwazaForm");
     const submitBtn = document.getElementById("submitBtn");
     const statusMsg = document.getElementById("statusMsg");
@@ -593,20 +593,18 @@
       submitBtn.disabled = true;
       submitBtn.textContent = "چاوەڕوان بە، خەریکی تۆمارکردنە...";
 
-      const payload = {
-        fullName: fullName,
-        department: department,
-        stage: stage,
-        studentCode: studentCode,
-        note: note
-      };
+      const formData = new URLSearchParams();
+      formData.append("fullName", fullName);
+      formData.append("department", department);
+      formData.append("stage", stage);
+      formData.append("studentCode", studentCode);
+      formData.append("note", note);
 
       try {
         await fetch(SCRIPT_URL, {
           method: "POST",
           mode: "no-cors",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload)
+          body: formData
         });
 
         statusMsg.className = "status-msg success";
